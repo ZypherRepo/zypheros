@@ -1,0 +1,5 @@
+[X-GNOME-Metatheme]
+Name=ZypherBrowser
+Type=X-GNOME-Metatheme
+Comment=Aussehen des Browsers, nur für ihn
+GtkTheme=ZypherBrowser

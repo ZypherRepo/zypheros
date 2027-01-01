@@ -1,0 +1,8 @@
+{
+  "name": { "message": "Start page" },
+  "zweck": { "message": "The search bar shown in every new tab. Part of the browser." },
+  "titel": { "message": "New Tab" },
+  "suchen": { "message": "Search the web" },
+  "los": { "message": "Search" },
+  "privat": { "message": "Private window: history, cookies and form entries are gone once all private windows are closed. Downloads and bookmarks stay." }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html dir="$i18n{textdirection}" lang="$i18n{language}">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml;base64,@ZEICHEN@">
+<title>$i18n{title}</title>
+<style>html, body, iframe { margin: 0; width: 100%; height: 100%; border: 0; display: block; background: light-dark(#f2f2f2, #141414); }</style>
+</head>
+<body><iframe src="chrome-extension://@STARTSEITE@/start.html"></iframe>
+<script>
+// Liegt die Maus beim Öffnen schon über dem Feld, bleibt der erste Klick manchmal hier hängen statt im Rahmen.
+// Sobald diese äußere Seite angesprochen wird, geht es darum im Feld weiter.
+const weiter = () => {
+  const rahmen = document.querySelector("iframe");
+  rahmen.focus();
+  rahmen.contentWindow.postMessage("tippen", "*");
+};
+addEventListener("focus", weiter);
+addEventListener("mousedown", e => { e.preventDefault(); weiter(); });
+</script></body>
+</html>

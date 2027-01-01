@@ -1,0 +1,13 @@
+[Icon Theme]
+Name=ZypherBrowser
+Comment=Fensterknöpfe des Browsers
+Inherits=Adwaita,hicolor
+Hidden=true
+Directories=scalable/ui
+
+[scalable/ui]
+Context=UI
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable

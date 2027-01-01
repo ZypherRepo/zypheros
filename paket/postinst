@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+case "$1" in
+configure)
+    # Vor Firefox (70). In ZDE gilt zde-mimeapps.list und davor, was jemand selbst wählt.
+    update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/zypher-browser 75
+    if [ -d /run/systemd/system ] || command -v systemctl >/dev/null; then
+        systemctl enable --quiet zypher-browser-aufraeumen.service zypher-browser-kopierschutz.timer || true
+    fi
+    zypher-browser-umbau || true
+    # Beim Update vor dem Neustart gibt es kein Netz; dann holt ihn der Zeitgeber nach dem Start.
+    if [ -d /run/systemd/system ] && [ ! -e /run/zypheros/aktualisierung-ohne-dienste ]; then
+        systemctl daemon-reload || true
+        systemctl start --no-block zypher-browser-kopierschutz.timer zypher-browser-kopierschutz.service || true
+    fi
+    ;;
+triggered)
+    # Nie den Lauf von apt aufhalten: Misslingt der Umbau, startet der Browser mit Debians Programm.
+    zypher-browser-umbau || true
+    ;;
+esac
+exit 0

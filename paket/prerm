@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+    update-alternatives --remove x-www-browser /usr/bin/zypher-browser
+    systemctl disable --quiet zypher-browser-aufraeumen.service zypher-browser-kopierschutz.timer || true
+    if [ -d /run/systemd/system ]; then
+        systemctl stop zypher-browser-kopierschutz.timer zypher-browser-kopierschutz.service || true
+    fi
+fi
+exit 0

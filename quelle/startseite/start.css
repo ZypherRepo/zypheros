@@ -1,0 +1,95 @@
+/* Farben und Maße wie in ZDE (zde/qml/Theme.qml); links hell, rechts dunkel. */
+:root {
+  color-scheme: light dark;
+  --grund: light-dark(#f2f2f2, #141414);
+  --feld: light-dark(#ffffff, #242424);
+  --rand: light-dark(#d9d9d9, #3a3a3a);
+  --rand-aktiv: #8e8e8e;
+  --text: light-dark(#1a1a1a, #f0f0f0);
+  --leise: light-dark(#6b6b6b, #9a9a9a);
+  --schwebt: light-dark(rgba(0, 0, 0, .07), rgba(255, 255, 255, .1));
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--grund);
+  color: var(--text);
+  font: 16px "Inter", system-ui, sans-serif;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+
+form {
+  box-sizing: border-box;
+  width: min(640px, 100vw - 48px);
+  height: 48px;
+  padding: 0 6px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--feld);
+  border: 1px solid var(--rand);
+  border-radius: 24px;
+}
+
+form:focus-within {
+  border-color: var(--rand-aktiv);
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--leise);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--leise);
+}
+
+button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--schwebt);
+  outline: 0;
+}
+
+p {
+  box-sizing: border-box;
+  width: min(560px, 100vw - 48px);
+  margin: 20px 0 0;
+  color: var(--leise);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}

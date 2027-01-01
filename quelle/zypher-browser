@@ -1,0 +1,75 @@
+#!/bin/sh
+# Startet den Zypher Browser: Debians Chromium mit unserer Schicht.
+CHROMIUM=/usr/lib/chromium/chromium
+APP=/usr/lib/zypher-browser/app
+DATEN=/usr/share/zypher-browser
+
+if [ ! -x $CHROMIUM ]; then
+    echo "zypher-browser: das Paket chromium fehlt" >&2
+    exit 1
+fi
+
+# Eigener Ordner: Ein normales Chromium auf demselben Rechner bleibt unberührt.
+export CHROME_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/zypheros"
+PROFIL="$CHROME_CONFIG_HOME/chromium"
+export CHROME_DESKTOP=zypher-browser.desktop
+export CHROME_WRAPPER=/usr/bin/zypher-browser
+export CHROME_VERSION_EXTRA=ZypherOS
+export FONTCONFIG_FILE=$DATEN/schrift.conf
+export DCONF_PROFILE=$DATEN/dconf-profil
+# Nur für den Browser selbst: hilfe/xdg-open nimmt das alles wieder weg, bevor ein anderes Programm startet.
+export PATH="$DATEN/hilfe:$PATH"
+
+# Fehlt der umgebaute Satz, startet Debians Programm mit demselben Profil. Dann heißt manches „Chromium".
+PROGRAMM="$(readlink -f $APP)/zypher-browser"
+[ -x "$PROGRAMM" ] || PROGRAMM=$CHROMIUM
+
+# Ein neues Profil beginnt mit unseren Vorgaben; ändern lässt sich danach alles.
+if [ ! -e "$PROFIL/Default/Preferences" ] && [ -r $APP/vorgaben.json ]; then
+    mkdir -p "$PROFIL/Default" && chmod 700 "$PROFIL"
+    cp $APP/vorgaben.json "$PROFIL/Default/Preferences"
+    # Wörterbücher für andere Sprachen lädt Chromium bei Google. Das soll nur, wer die Prüfung selbst einschaltet.
+    case "${LC_ALL:-${LC_MESSAGES:-$LANG}}" in
+        de*) mkdir -p "$PROFIL/Dictionaries"; ln -sf $DATEN/woerterbuch/*.bdic "$PROFIL/Dictionaries/" ;;
+        *) sed -i 's/"enable_spellchecking": true/"enable_spellchecking": false/' "$PROFIL/Default/Preferences" ;;
+    esac
+    : > "$PROFIL/First Run"
+fi
+
+# Chromium legt die fertigen Filterregeln neben die Erweiterung. Im System darf es das nicht, darum hat jeder
+# Nutzer eine Kopie; auf btrfs kostet sie nichts. Läuft der Browser schon, bleibt sie, wie sie ist.
+BLOCKER="$PROFIL/Werbeblocker"
+if ! cmp -s $DATEN/ublock/manifest.json "$BLOCKER/manifest.json" && [ ! -L "$PROFIL/SingletonLock" ]; then
+    rm -rf "$BLOCKER" "$BLOCKER.neu"
+    mkdir -p "$PROFIL" && cp -r --reflink=auto $DATEN/ublock "$BLOCKER.neu" && mv "$BLOCKER.neu" "$BLOCKER"
+fi
+
+# Die Aufrufe von Firefox gelten weiter. --aus-chromium steht im Menü des Startsymbols; die Seite, die dann
+# aufgeht, sagt, was angekommen ist oder was noch im Weg steht.
+n=$#
+while [ "$n" -gt 0 ]; do
+    a="$1"; shift; n=$((n - 1))
+    case "$a" in
+        --private-window|-private-window) a=--incognito ;;
+        -new-window) a=--new-window ;;
+        --aus-chromium) a="$(python3 -I $DATEN/aus-chromium.py "$PROFIL")" ;;
+    esac
+    set -- "$@" "$a"
+done
+
+if [ -n "$WAYLAND_DISPLAY" ]; then set -- --ozone-platform=wayland "$@"; fi
+# Chromium stürzt ab, wenn /dev/shm knapp ist (https://bugs.debian.org/1072299).
+if [ "$(findmnt -bnr -o avail -T /dev/shm 2>/dev/null || echo 0)" -lt 1000000000 ]; then set -- --disable-dev-shm-usage "$@"; fi
+
+# Der Schlüssel für Passwörter und Cookies liegt wie bei Chrome im Schlüsselbund, in ZypherOS also bei ZE.
+# Nichts im Hintergrund zu Google: keine nachgeladenen Komponenten, keine Uhrzeit-, KI- und Kontoabfrage. Die
+# Kontoabfrage und die Liste der KI-Modelle lassen sich nur ins Leere lenken (Port 9, konten.json). Bei Google anmelden kann man
+# sich auf Webseiten weiter. Gesperrte Zertifikate kommen damit nur mit neuen Fassungen von Debians chromium.
+AUS=AimEnabled,AimServerEligibilityEnabled,AimServerRequestOnStartupEnabled,NetworkTimeServiceQuerying,NtpFooter,OptimizationGuideManifestBroker,OptimizationGuideModelExecution
+
+exec "$PROGRAMM" --class=zypher-browser "--load-extension=$BLOCKER,$DATEN/startseite" --gtk-version=3 \
+    --no-first-run --no-default-browser-check --disable-search-engine-choice-screen \
+    --disable-breakpad --disable-domain-reliability --no-pings --disable-component-update \
+    --component-updater=url-source=http://127.0.0.1:9 \
+    --gaia-config=$DATEN/konten.json --disable-features=$AUS \
+    "$@"

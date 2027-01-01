@@ -1,0 +1,9 @@
+# Nur für den Browser: Sein GTK sieht unser Thema, andere Programme das ihre. Alles Übrige kommt weiter
+# aus den Einstellungen des Nutzers.
+[org/gnome/desktop/interface]
+gtk-theme='ZypherBrowser'
+icon-theme='ZypherBrowser'
+font-name='Inter 11'
+
+[org/gnome/desktop/wm/preferences]
+button-layout=':minimize,maximize,close'

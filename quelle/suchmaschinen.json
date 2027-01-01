@@ -1,0 +1,7 @@
+{
+  "google": {"short_name": "Google", "keyword": "google.com", "prepopulate_id": 1, "url": "{google:baseURL}search?q={searchTerms}&{google:RLZ}{google:originalQueryForSuggestion}{google:assistedQueryStats}{google:searchFieldtrialParameter}{google:language}{google:prefetchSource}{google:searchClient}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}"},
+  "duckduckgo": {"short_name": "DuckDuckGo", "keyword": "duckduckgo.com", "prepopulate_id": 92, "url": "https://duckduckgo.com/?q={searchTerms}", "suggestions_url": "https://duckduckgo.com/ac/?q={searchTerms}&type=list"},
+  "ecosia": {"short_name": "Ecosia", "keyword": "ecosia.org", "prepopulate_id": 101, "url": "https://www.ecosia.org/search?q={searchTerms}", "suggestions_url": "https://ac.ecosia.org?q={searchTerms}&type=list"},
+  "qwant": {"short_name": "Qwant", "keyword": "qwant.com", "prepopulate_id": 94, "url": "https://www.qwant.com/?q={searchTerms}", "suggestions_url": "https://api.qwant.com/api/suggest/?q={searchTerms}"},
+  "startpage": {"short_name": "Startpage", "keyword": "startpage.com", "prepopulate_id": 113, "url": "https://www.startpage.com/sp/search?q={searchTerms}", "suggestions_url": "https://www.startpage.com/osuggestions?q={searchTerms}"}
+}

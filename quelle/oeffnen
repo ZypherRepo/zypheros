@@ -1,0 +1,6 @@
+#!/bin/sh
+# Steht im Browser vor xdg-open und xdg-email: Was er öffnet, bekommt die normale Umgebung zurück. Sonst hätten
+# fremde Programme das Aussehen des Browsers, und ein normales Chromium bekäme sogar sein Profil.
+unset CHROME_CONFIG_HOME CHROME_DESKTOP CHROME_WRAPPER CHROME_VERSION_EXTRA FONTCONFIG_FILE DCONF_PROFILE
+PATH="${PATH#"${0%/*}":}"
+exec "${0##*/}" "$@"

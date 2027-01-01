@@ -1,0 +1,8 @@
+{
+  "name": { "message": "Startseite" },
+  "zweck": { "message": "Die Suchleiste, die in jedem neuen Tab erscheint. Gehört zum Browser." },
+  "titel": { "message": "Neuer Tab" },
+  "suchen": { "message": "Das Web durchsuchen" },
+  "los": { "message": "Suchen" },
+  "privat": { "message": "Privates Fenster: Verlauf, Cookies und Eingaben verschwinden, sobald alle privaten Fenster zu sind. Heruntergeladenes und Lesezeichen bleiben." }
+}

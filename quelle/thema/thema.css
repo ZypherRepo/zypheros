@@ -1,0 +1,152 @@
+/* Aus diesem Thema liest Chromium Farben, Kopfzeile und Fensterknöpfe. Es gilt nur für den Browser, siehe
+   quelle/dconf. Werte aus zde/qml/Theme.qml und zde/src/fensterknopf.h. bauen.sh macht daraus gtk.css
+   (hell) und gtk-dark.css (dunkel): Von zwei Werten zwischen Klammeraffen gilt links hell, rechts dunkel. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained@|-dark@.css");
+
+window,
+window.background,
+.background,
+dialog {
+  background-color: @#f4f4f4|#1f1f1f@;
+  color: @#1a1a1a|#f0f0f0@;
+}
+
+/* Leiste mit den Tabs: der Fenstergrund; der gewählte Tab hat die Farbe der Zeile darunter. */
+headerbar,
+headerbar.titlebar,
+.titlebar {
+  background: @#e4e4e4|#141414@;
+  color: @#1a1a1a|#f0f0f0@;
+  border: 0;
+  box-shadow: none;
+  min-height: 40px;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  background: @#ececec|#1a1a1a@;
+  color: @#666666|#9a9a9a@;
+}
+
+decoration {
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 0 0 1px @rgba(0,0,0,.16)|rgba(255,255,255,.13)@, 0 6px 18px rgba(0,0,0,.28);
+}
+
+.maximized decoration,
+.fullscreen decoration,
+.tiled decoration {
+  border-radius: 0;
+}
+
+/* Fensterknöpfe: in Ruhe nur das Zeichen, erst unter dem Zeiger ein Kreis. */
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  margin: 0 3px;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  box-shadow: none;
+  color: @#1a1a1a|#f0f0f0@;
+  -gtk-icon-shadow: none;
+}
+
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover {
+  background: @rgba(0,0,0,.08)|rgba(255,255,255,.1)@;
+}
+
+headerbar button.titlebutton:active,
+.titlebar button.titlebutton:active {
+  background: @rgba(0,0,0,.15)|rgba(255,255,255,.18)@;
+}
+
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+  background: #e06c6c;
+  color: #141414;
+}
+
+headerbar button.titlebutton.close:active,
+.titlebar button.titlebutton.close:active {
+  background: #bb5a5a;
+}
+
+headerbar button.titlebutton:backdrop,
+.titlebar button.titlebutton:backdrop {
+  color: @#8a8a8a|#7a7a7a@;
+}
+
+/* Akzent: Schwarz auf Hell, Weiß auf Dunkel. */
+*:selected,
+selection,
+*:selected:focus,
+textview text selection,
+entry selection,
+label selection,
+treeview.view:selected,
+treeview.view:selected:focus,
+.view text selection:focus {
+  background-color: @#1a1a1a|#e6e6e6@;
+  color: @#ffffff|#1a1a1a@;
+}
+
+button.suggested-action,
+button.default,
+progressbar progress,
+scale highlight,
+checkbutton check:checked,
+radiobutton radio:checked,
+switch:checked {
+  background: @#1a1a1a|#e6e6e6@;
+  color: @#ffffff|#1a1a1a@;
+  border-color: @#1a1a1a|#e6e6e6@;
+}
+
+entry {
+  background: @#ffffff|#242424@;
+  color: @#1a1a1a|#f0f0f0@;
+  border-color: @#d0d0d0|#3a3a3a@;
+}
+
+entry:focus {
+  border-color: #8e8e8e;
+  box-shadow: none;
+}
+
+button {
+  background: @#e4e4e4|#2c2c2c@;
+  color: @#1a1a1a|#f0f0f0@;
+  border-color: @#d0d0d0|#3a3a3a@;
+  text-shadow: none;
+}
+
+menu,
+.menu,
+popover,
+popover.background {
+  background-color: @#ffffff|#242424@;
+  color: @#1a1a1a|#f0f0f0@;
+  border-color: @#d9d9d9|#3a3a3a@;
+}
+
+menu menuitem:hover {
+  background-color: @#e4e4e4|#3a3a3a@;
+  color: @#1a1a1a|#f0f0f0@;
+}
+
+tooltip,
+tooltip.background {
+  background-color: @#1a1a1a|#f0f0f0@;
+  color: @#ffffff|#1a1a1a@;
+}
+
+/* Wie in ZDE: Verweise in Textfarbe, unterstrichen sind sie ohnehin. */
+*:link,
+label.link:link,
+button.link {
+  color: @#1a1a1a|#f0f0f0@;
+}

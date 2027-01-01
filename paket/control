@@ -1,0 +1,20 @@
+Package: zypher-browser
+Version: @VERSION@
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Section: web
+Priority: optional
+Depends: chromium (>= 156), chromium-l10n, dconf-gsettings-backend, gsettings-desktop-schemas, adwaita-icon-theme, ca-certificates, fonts-inter, libbrotli1, libgtk-3-0t64, openssl, python3:any, util-linux
+Provides: www-browser
+Description: Der Browser von ZypherOS
+ Im Aussehen von ZDE, mit Werbeblocker, ohne Messdaten und ohne Anmeldung. Er
+ beruht auf dem freien Browser Chromium und nutzt das Paket chromium von
+ Debian: Von dort kommen auch die Sicherheitsupdates, und nach jedem richtet
+ sich der Browser von selbst neu ein.
+ .
+ Den Kopierschutz für Videodienste (Widevine) lädt ein Dienst direkt bei
+ Google; er ist nicht Teil dieses Pakets. Abschalten: KOPIERSCHUTZ=nein in
+ /usr/share/zypher-browser/einstellungen.conf.
+ .
+ ZypherOS und @NAME@ stehen in keiner offiziellen Verbindung zu
+ Google oder seinen Produkten.

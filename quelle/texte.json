@@ -1,0 +1,12 @@
+{
+  "de": {
+    "IDS_SETTINGS_PEOPLE": "Profil",
+    "IDS_SHORT_PRODUCT_LOGO_ALT_TEXT": "Zeichen von @NAME@"
+  },
+  "en": {
+    "IDS_SETTINGS_PEOPLE": "Profile"
+  },
+  "*": {
+    "IDS_WEB_FONT_FAMILY": "Inter, sans-serif"
+  }
+}

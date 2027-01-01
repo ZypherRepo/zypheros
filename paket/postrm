@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# Entstanden beim Einrichten, gehört also uns. Die Profile in den Heimordnern bleiben.
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    rm -rf /usr/lib/zypher-browser /var/lib/zypher-browser
+fi
+exit 0

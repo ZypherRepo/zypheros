@@ -1,0 +1,112 @@
+/* Ersetzt roboto.css. Alle eigenen Seiten des Browsers (Einstellungen, Verlauf, Downloads, Drucken …) laden sie
+   zuerst; Webseiten sehen sie nie. Die Seiten verlangen „Roboto" und bekommen Inter. */
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 400; src: local('Inter Regular'), local('Inter'); }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 500; src: local('Inter Medium'), local('Inter'); }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 700; src: local('Inter Bold'), local('Inter'); }
+
+/* Googles Grau hat einen Blaustich, der Akzent ist Blau. Beides wird neutral, wie in ZDE. */
+:root {
+  --google-grey-50-rgb: 249, 249, 249 !important;
+  --google-grey-100-rgb: 242, 242, 242 !important;
+  --google-grey-200-rgb: 234, 234, 234 !important;
+  --google-grey-300-rgb: 220, 220, 220 !important;
+  --google-grey-400-rgb: 193, 193, 193 !important;
+  --google-grey-500-rgb: 160, 160, 160 !important;
+  --google-grey-600-rgb: 134, 134, 134 !important;
+  --google-grey-700-rgb: 99, 99, 99 !important;
+  --google-grey-800-rgb: 64, 64, 64 !important;
+  --google-grey-900-rgb: 31, 31, 31 !important;
+  --google-blue-50-rgb: 236, 236, 236 !important;
+  --google-blue-600-rgb: 26, 26, 26 !important;
+  --google-blue-700-rgb: 26, 26, 26 !important;
+  --google-blue-300-rgb: 230, 230, 230 !important;
+  --google-blue-400-rgb: 200, 200, 200 !important;
+  --cr-fallback-color-primary: #1a1a1a !important;
+  --cr-fallback-color-on-primary: #ffffff !important;
+  --cr-fallback-color-primary-container: #e0e0e0 !important;
+  --cr-fallback-color-on-primary-container: #1a1a1a !important;
+  --cr-fallback-color-surface: #ffffff !important;
+  --cr-fallback-color-surface-variant: #ececec !important;
+  --cr-fallback-color-outline: #8e8e8e !important;
+  --color-sys-primary: #1a1a1a !important;
+  --color-sys-on-primary: #ffffff !important;
+  --color-sys-primary-container: #e4e4e4 !important;
+  --color-sys-on-primary-container: #1a1a1a !important;
+  --color-sys-secondary: #555555 !important;
+  --color-sys-secondary-container: #e4e4e4 !important;
+  --color-sys-on-secondary-container: #1a1a1a !important;
+  --color-sys-tertiary: #555555 !important;
+  --color-sys-tertiary-container: #e4e4e4 !important;
+  --color-sys-on-tertiary-container: #1a1a1a !important;
+  --color-sys-tonal-container: #e4e4e4 !important;
+  --color-sys-on-tonal-container: #1a1a1a !important;
+  --color-sys-tonal-outline: #c4c4c4 !important;
+  --color-sys-neutral-container: #f2f2f2 !important;
+  --color-sys-neutral-outline: #c4c4c4 !important;
+  --color-sys-outline: #8e8e8e !important;
+  --color-sys-outline-variant: #d9d9d9 !important;
+  --color-sys-divider: #e0e0e0 !important;
+  --color-sys-base-container: #f4f4f4 !important;
+  --color-sys-base-tonal-container: #ececec !important;
+  --color-sys-surface-variant: #ececec !important;
+  --color-sys-state-focus-ring: #8e8e8e !important;
+  --color-sys-header: #e4e4e4 !important;
+  --color-sys-surface: #ffffff !important;
+  --color-sys-base: #ffffff !important;
+  --color-sys-on-surface: #1a1a1a !important;
+  --color-sys-on-surface-subtle: #666666 !important;
+  --color-button-border: #c4c4c4 !important;
+  --color-toolbar-search-field-background: #f2f2f2 !important;
+  --color-textfield-filled-background: #f2f2f2 !important;
+  --cr-fallback-color-tonal-outline: #c4c4c4 !important;
+  --cr-fallback-color-tonal-container: #e4e4e4 !important;
+  --cr-fallback-color-on-tonal-container: #1a1a1a !important;
+  --cr-fallback-color-neutral-container: #f2f2f2 !important;
+  --cr-fallback-color-secondary-container: #e4e4e4 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cr-fallback-color-primary: #e6e6e6 !important;
+    --cr-fallback-color-on-primary: #1a1a1a !important;
+    --cr-fallback-color-primary-container: #3a3a3a !important;
+    --cr-fallback-color-on-primary-container: #f0f0f0 !important;
+    --cr-fallback-color-surface: #1f1f1f !important;
+    --cr-fallback-color-surface-variant: #2c2c2c !important;
+    --color-button-border: #5a5a5a !important;
+    --color-toolbar-search-field-background: #2a2a2a !important;
+    --color-textfield-filled-background: #2a2a2a !important;
+    --cr-fallback-color-tonal-outline: #5a5a5a !important;
+    --cr-fallback-color-tonal-container: #3a3a3a !important;
+    --cr-fallback-color-on-tonal-container: #f0f0f0 !important;
+    --cr-fallback-color-neutral-container: #2a2a2a !important;
+    --cr-fallback-color-secondary-container: #3a3a3a !important;
+    --color-sys-primary: #e6e6e6 !important;
+    --color-sys-on-primary: #1a1a1a !important;
+    --color-sys-primary-container: #3a3a3a !important;
+    --color-sys-on-primary-container: #f0f0f0 !important;
+    --color-sys-secondary: #b4b4b4 !important;
+    --color-sys-secondary-container: #3a3a3a !important;
+    --color-sys-on-secondary-container: #f0f0f0 !important;
+    --color-sys-tertiary: #b4b4b4 !important;
+    --color-sys-tertiary-container: #3a3a3a !important;
+    --color-sys-on-tertiary-container: #f0f0f0 !important;
+    --color-sys-tonal-container: #3a3a3a !important;
+    --color-sys-on-tonal-container: #f0f0f0 !important;
+    --color-sys-tonal-outline: #5a5a5a !important;
+    --color-sys-neutral-container: #2a2a2a !important;
+    --color-sys-neutral-outline: #5a5a5a !important;
+    --color-sys-outline: #8e8e8e !important;
+    --color-sys-outline-variant: #3a3a3a !important;
+    --color-sys-divider: #3a3a3a !important;
+    --color-sys-base-container: #2a2a2a !important;
+    --color-sys-base-tonal-container: #2c2c2c !important;
+    --color-sys-surface-variant: #2c2c2c !important;
+    --color-sys-state-focus-ring: #8e8e8e !important;
+    --color-sys-header: #141414 !important;
+    --color-sys-surface: #1f1f1f !important;
+    --color-sys-base: #1f1f1f !important;
+    --color-sys-on-surface: #f0f0f0 !important;
+    --color-sys-on-surface-subtle: #9a9a9a !important;
+  }
+}

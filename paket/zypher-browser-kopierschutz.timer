@@ -1,0 +1,11 @@
+[Unit]
+Description=Nachsehen, ob es eine neue Fassung des Kopierschutzes gibt
+
+[Timer]
+OnBootSec=1min
+OnCalendar=daily
+RandomizedDelaySec=2min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

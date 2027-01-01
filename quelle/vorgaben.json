@@ -1,0 +1,39 @@
+{
+  "alternate_error_pages": { "enabled": false },
+  "autofill": { "profile_enabled": true, "credit_card_enabled": false, "bnpl_enabled": false, "email_verification_enabled": false },
+  "browser": {
+    "check_default_browser": false,
+    "default_browser_infobar_declined_count": 99,
+    "custom_chrome_frame": true,
+    "enable_spellchecking": true,
+    "gemini_settings": 1,
+    "has_seen_welcome_page": true,
+    "hovercard": { "memory_usage_enabled": false },
+    "promotions_enabled": false,
+    "show_home_button": false,
+    "theme": { "color_scheme2": 0, "color_variant2": 2, "user_color2": -15066598 }
+  },
+  "credentials_enable_autosignin": true,
+  "credentials_enable_service": true,
+  "default_apps": "noinstall",
+  "enable_do_not_track": false,
+  "extensions": { "theme": { "system_theme": 1 }, "ui": { "developer_mode": false } },
+  "glic": { "pinned_to_tabstrip": false },
+  "hide_web_store_icon": true,
+  "homepage_is_newtabpage": true,
+  "lens": { "policy": { "lens_overlay_settings": 1 } },
+  "media_router": { "show_cast_icon_in_toolbar": false },
+  "net": { "network_prediction_options": 2 },
+  "ntp_footer": { "settings": { "extension_attribution": false, "management_notice": false } },
+  "omnibox": { "ai_mode_settings": 1, "show_ai_mode_omnibox_button": false, "show_google_lens_shortcut": false, "show_search_tools": false },
+  "payments": { "can_make_payment_enabled": false },
+  "profile": {
+    "cookie_controls_mode": 1,
+    "default_content_setting_values": { "payment_handler": 2 },
+    "password_manager_leak_detection": false
+  },
+  "safebrowsing": { "enabled": false, "enhanced": false, "scout_reporting_enabled": false, "surveys_enabled": false },
+  "signin": { "allowed": false, "allowed_on_next_startup": false },
+  "spellcheck": { "use_spelling_service": false },
+  "translate": { "enabled": false }
+}

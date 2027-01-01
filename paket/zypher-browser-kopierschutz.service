@@ -1,0 +1,41 @@
+[Unit]
+Description=Kopierschutz für Netflix und andere direkt bei Google holen
+Documentation=file:/usr/share/zypher-browser/kopierschutz.py
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/usr/share/zypher-browser/kopierschutz.py
+
+[Service]
+Type=oneshot
+ExecStart=/usr/share/zypher-browser/kopierschutz.py
+StateDirectory=zypher-browser
+TimeoutStartSec=5min
+# Ohne Netz weiter versuchen, mit wachsendem Abstand von einer Minute bis zu einer Stunde.
+Restart=on-failure
+RestartSec=1min
+RestartSteps=6
+RestartMaxDelaySec=1h
+Nice=10
+# Der Dienst liest fremde Daten aus dem Netz: schreiben darf er nur in seinen Ordner, sonst nichts.
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged

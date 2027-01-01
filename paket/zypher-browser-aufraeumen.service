@@ -1,0 +1,10 @@
+[Unit]
+Description=Alte Fassungen des Browsers löschen
+Documentation=file:/usr/bin/zypher-browser-umbau
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/zypher-browser-umbau --aufraeumen
+
+[Install]
+WantedBy=multi-user.target

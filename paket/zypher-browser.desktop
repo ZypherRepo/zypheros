@@ -1,0 +1,31 @@
+[Desktop Entry]
+Type=Application
+Name=@NAME@
+GenericName=Web Browser
+GenericName[de]=Internetbrowser
+Comment=Browse the web
+Comment[de]=Im Internet surfen
+Keywords=Internet;WWW;Browser;Web;Surfen;Webseite;
+Exec=/usr/bin/zypher-browser %u
+Icon=zypher-browser
+Terminal=false
+StartupNotify=true
+StartupWMClass=zypher-browser
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;application/pdf;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;new-private-window;import-chromium;
+
+[Desktop Action new-window]
+Name=New Window
+Name[de]=Neues Fenster
+Exec=/usr/bin/zypher-browser --new-window
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Name[de]=Neues privates Fenster
+Exec=/usr/bin/zypher-browser --private-window
+
+[Desktop Action import-chromium]
+Name=Import Data from Chromium
+Name[de]=Aus Chromium übernehmen
+Exec=/usr/bin/zypher-browser --aus-chromium

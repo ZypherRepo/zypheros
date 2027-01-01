@@ -1,0 +1,56 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: zypher-browser
+Source: https://github.com/ZypherRepo/zypheros/tree/browser
+Comment:
+ Dieses Paket enthält keine Dateien von Chromium. Beim Einrichten entsteht auf dem
+ Rechner aus den Paketen chromium, chromium-common und chromium-l10n von Debian eine
+ veränderte Fassung der Text- und Bilddateien; das Programm selbst bleibt unverändert.
+ Alle Änderungen macht /usr/bin/zypher-browser-umbau, das Skript ist zugleich ihr
+ Quelltext. Den Quelltext von Chromium gibt es bei Debian (apt source chromium,
+ https://tracker.debian.org/pkg/chromium), die Lizenzen stehen in
+ /usr/share/doc/chromium/copyright und im Browser unter chrome://credits.
+ .
+ Der Kopierschutz Widevine ist unfreie Software der Google LLC und nicht Teil dieses
+ Pakets. Ein Dienst lädt ihn auf dem Gerät direkt bei Google nach
+ /var/lib/zypher-browser; dort liegt auch seine Lizenz.
+ .
+ ZypherOS und @NAME@ stehen in keiner offiziellen Verbindung zu Google oder
+ seinen Produkten. Chrome und Chromium sind Marken der Google LLC.
+
+Files: *
+Copyright: 2026 ZypherOS
+License: MPL-2.0
+
+Files: usr/share/zypher-browser/ublock/*
+Copyright: 2022-present Raymond Hill und Mitwirkende
+License: GPL-3+
+Comment:
+ uBlock Origin Lite aus der offiziellen Veröffentlichung @UBOL@,
+ https://github.com/uBlockOrigin/uBOL-home/releases/tag/@UBOL@
+ Einzige Änderung (2026, ZypherOS): In manifest.json steht zusätzlich „key", damit die
+ Erweiterung immer dieselbe Kennung hat. Quelltext:
+ https://github.com/uBlockOrigin/uBOL-home und https://github.com/gorhill/uBlock
+ (Ordner platform/mv3). Die Filterlisten unter rulesets/ haben eigene Lizenzen, meist
+ GPL-3 oder CC BY-SA 3.0; Herkunft und Lizenz nennt das Programm unter „Filterlisten".
+
+Files: usr/share/zypher-browser/woerterbuch/*
+Copyright: Lantol, http://tkltrans.sf.net
+License: LGPL-2.1+
+Comment:
+ Deutsches Wörterbuch (de_DE_neu) aus Chromiums Quellarchiv
+ https://chromium.googlesource.com/chromium/deps/hunspell_dictionaries, dort liegen auch
+ die Quellen (de_DE_neu.dic, .aff, .dic_delta).
+
+License: MPL-2.0
+ This Source Code Form is subject to the terms of the Mozilla Public License,
+ v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain
+ one at https://mozilla.org/MPL/2.0/.
+ .
+ Auf Debian-Systemen steht der volle Text in /usr/share/common-licenses/MPL-2.0.
+
+License: GPL-3+
+ Der volle Text steht in /usr/share/zypher-browser/ublock/LICENSE.txt und auf
+ Debian-Systemen in /usr/share/common-licenses/GPL-3.
+
+License: LGPL-2.1+
+ Auf Debian-Systemen steht der volle Text in /usr/share/common-licenses/LGPL-2.1.
