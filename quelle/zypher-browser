@@ -36,6 +36,13 @@ if [ ! -e "$PROFIL/Default/Preferences" ] && [ -r $APP/vorgaben.json ]; then
     : > "$PROFIL/First Run"
 fi
 
+# Ein Browser, ein Profil: Neue anlegen und der Gastmodus sind aus. Wer schon ein zweites hat, behält es, und es
+# bekommt die Vorgaben, die ihm fehlen (ohne sie suchte es bei DuckDuckGo). Solange der Browser läuft, ändert
+# das nichts; dann ist es beim nächsten Start dran.
+if ! grep -qs '"add_person_enabled": \?false' "$PROFIL/Local State"; then
+    python3 -I $DATEN/ein-profil.py "$PROFIL" $APP/vorgaben.json || true
+fi
+
 # Chromium legt die fertigen Filterregeln neben die Erweiterung. Im System darf es das nicht, darum hat jeder
 # Nutzer eine Kopie; auf btrfs kostet sie nichts. Läuft der Browser schon, bleibt sie, wie sie ist.
 BLOCKER="$PROFIL/Werbeblocker"

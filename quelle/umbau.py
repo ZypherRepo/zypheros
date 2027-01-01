@@ -2,18 +2,22 @@
 """Richtet den Zypher Browser aus Debians Chromium ein.
 
 Debians Programm bleibt, wie es ist. Daneben entsteht ein eigener Ordner:
-  - Programm und Bibliotheken sind harte Verknüpfungen auf Debians Dateien. Sie kosten keinen Platz,
-    und ein laufender Browser behält seinen vollständigen alten Satz, auch wenn apt inzwischen
-    eine neue Fassung einspielt.
+  - Die Bibliotheken sind harte Verknüpfungen auf Debians Dateien. Sie kosten keinen Platz, und ein
+    laufender Browser behält seinen vollständigen alten Satz, auch wenn apt inzwischen eine neue
+    Fassung einspielt.
+  - Das Programm selbst ist auf btrfs eine platzlose Kopie, in der ein einziger Vergleich anders
+    ist: Der Profil-Knopf neben der Adresszeile bleibt weg (siehe profilknopf). Sonst auch eine Verknüpfung.
   - Texte und Zeichen (locales/*.pak, resources.pak, chrome_*_percent.pak) sind umgebaute Kopien.
 Läuft beim Einrichten und über den dpkg-Trigger nach jeder Aktualisierung von Chromium.
 """
 import argparse
 import base64
 import ctypes
+import fcntl
 import gzip
 import hashlib
 import json
+import mmap
 import os
 import re
 import shutil
@@ -275,6 +279,7 @@ SEITEN = [(re.compile(suche, re.I), ersatz, erwartet) for suche, ersatz, erwarte
     (rb"rgb\(32, ?33, ?36\)", b"rgb(31, 31, 31)", 5),
     (rb"rgb\(41, ?42, ?45\)", b"rgb(42, 42, 42)", 2),
     (rb"rgb\(60, ?64, ?67\)", b"rgb(64, 64, 64)", 4),
+    (rb'(<div id="profile-row") class=', rb'\1 style="display:none" class=', 1),  # Einstellungen: Name und Bild
 )]
 # Das weiße Zeichen, das im Dunklen oben links in den Einstellungen steht: erkannt am Anfang seines Pfads.
 WEISSES_ZEICHEN = b"M5.225 10.265A6.996 6.996 0 0 1 12 5h9.733"
@@ -385,6 +390,46 @@ def verknuepfe(quelle, ziel):
         shutil.copy2(quelle, ziel)
 
 
+# AvatarToolbarButtonInterface::CanShowForProfile fragt vier Arten von Profil ab: privat (1), Gast (2),
+# abgeschottet (6), gewöhnlich (0). Aus der 0 im letzten Vergleich wird 127, eine Art, die es nicht gibt.
+# Damit fehlt der Knopf nur im gewöhnlichen Fenster; das private zeigt weiter, dass es privat ist.
+# Eine Einstellung dafür hat Chromium nicht. Die Gruppe im Muster ist das eine Byte.
+_X = rb"\x48\x8d\x35.{4}\x48\x89\xdf\xe8.{4}\x48\x85\xc0\x74."  # lea rsi; mov rdi,rbx; call; test rax; je
+_A = rb".{3}[\x90\xb0\xd0\xf0].{3}\x91\xe0\x03\x13\xaa.{3}[\x94-\x97].{3}\xb4\x08\x08\x40\xb9"  # adrp; add; mov; bl; cbz; ldr
+KNOPF = {
+    62: (re.compile(rb"\x83\x78\x08\x01\x74." + _X + rb"\x83\x78\x08\x02\x74." + _X + rb"\x83\x78\x08\x06\x74."
+                    + _X + rb"\x83\x78\x08(\x00)\x41\x0f\x94\xc6", re.S), b"\x7f"),
+    # cmp w8,#0 ist 1f 01 00 71, cmp w8,#127 ist 1f fd 01 71: hier sind es zwei Byte desselben Befehls.
+    183: (re.compile(rb"\x08\x08\x40\xb9\x1f\x05\x00\x71.{4}" + _A + rb"\x1f\x09\x00\x71.{4}" + _A
+                     + rb"\x1f\x19\x00\x71.{4}.{20}" + _A + rb"\x1f(\x01\x00)\x71\xe0\x17\x9f\x1a", re.S), b"\xfd\x01"),
+}
+FICLONE = 0x40049409
+
+
+def profilknopf(quelle, ziel, bericht):
+    """Kopiert das Programm ohne Platzverbrauch und nimmt den Knopf heraus. False: Es gibt keine Kopie."""
+    with open(quelle, "rb") as q:
+        with mmap.mmap(q.fileno(), 0, access=mmap.ACCESS_READ) as m:
+            muster, ersatz = KNOPF.get(struct.unpack_from("<H", m, 18)[0], (None, None))
+            stellen = [t.start(1) for t in muster.finditer(m)] if muster else []
+        # Lieber ein Knopf zu viel als ein Eingriff an der falschen Stelle.
+        if len(stellen) != 1:
+            hinweis(f"Stelle für den Profil-Knopf {len(stellen)}-mal gefunden, er bleibt")
+            return False
+        bericht["profilknopf"] = 1
+        try:
+            with open(ziel, "xb") as z:
+                fcntl.ioctl(z.fileno(), FICLONE, q.fileno())
+                z.seek(stellen[0])
+                z.write(ersatz)
+            os.chmod(ziel, 0o755)
+        except OSError:  # kein btrfs: 330 MB für einen Knopf sind es nicht wert
+            if os.path.exists(ziel):
+                os.unlink(ziel)
+            return False
+    return True
+
+
 def umbau(chromium, daten, ziel, symbol):
     werte = lies_einstellungen(f"{daten}/einstellungen.conf")
     name, bericht = werte["NAME"], {}
@@ -394,7 +439,10 @@ def umbau(chromium, daten, ziel, symbol):
         p = f"{chromium}/{n}"
         if n in eigene_paks or n == "chrome-sandbox" or not os.path.isfile(p):
             continue
-        verknuepfe(p, f"{ziel}/{'zypher-browser' if n == 'chromium' else n}")
+        if n != "chromium":
+            verknuepfe(p, f"{ziel}/{n}")
+        elif not profilknopf(p, f"{ziel}/zypher-browser", bericht):
+            verknuepfe(p, f"{ziel}/zypher-browser")
     # Hier sucht Chromium den Kopierschutz. kopierschutz.py holt ihn; bis dahin führt der Verweis ins Leere.
     os.symlink("/var/lib/zypher-browser/WidevineCdm", f"{ziel}/WidevineCdm")
 
@@ -480,7 +528,9 @@ def veraltetes_abschalten(wurzel, chromium):
     """Ist der Umbau gescheitert, darf kein altes Chromium weiterlaufen: Ohne „app" startet Debians aktuelles."""
     app = f"{wurzel}/app"
     try:
-        aktuell = os.path.samefile(f"{app}/zypher-browser", f"{chromium}/chromium")
+        s = os.stat(f"{chromium}/chromium")
+        with open(f"{app}/stand", encoding="utf-8") as f:
+            aktuell = f.read() == f"{s.st_size} {int(s.st_mtime)}\n"
     except OSError:
         aktuell = False
     if os.path.islink(app) and not aktuell:

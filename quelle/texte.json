@@ -1,10 +1,10 @@
 {
   "de": {
-    "IDS_SETTINGS_PEOPLE": "Profil",
+    "IDS_SETTINGS_PEOPLE": "Google-Dienste und Import",
     "IDS_SHORT_PRODUCT_LOGO_ALT_TEXT": "Zeichen von @NAME@"
   },
   "en": {
-    "IDS_SETTINGS_PEOPLE": "Profile"
+    "IDS_SETTINGS_PEOPLE": "Google services and import"
   },
   "*": {
     "IDS_WEB_FONT_FAMILY": "Inter, sans-serif"

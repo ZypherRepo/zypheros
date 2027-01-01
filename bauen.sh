@@ -17,7 +17,7 @@ fuelle() { sed "s/@NAME@/$(wert NAME)/g; s/@VERSION@/$VERSION/; s/@UBOL@/$UBOL/g
 
 install -m755 "$HIER/quelle/zypher-browser" "$P/usr/bin/zypher-browser"
 install -m755 "$HIER/quelle/umbau.py" "$P/usr/bin/zypher-browser-umbau"
-install -m644 "$HIER"/quelle/{texte.json,vorgaben.json,konten.json,suchmaschinen.json,schrift.conf,seiten.css,privat.html,uebernehmen.html,aus-chromium.py,symbol.svg,symbol-weiss.svg} "$HIER/einstellungen.conf" "$D/"
+install -m644 "$HIER"/quelle/{texte.json,vorgaben.json,konten.json,suchmaschinen.json,schrift.conf,seiten.css,privat.html,uebernehmen.html,aus-chromium.py,ein-profil.py,symbol.svg,symbol-weiss.svg} "$HIER/einstellungen.conf" "$D/"
 cp -r "$HIER/quelle/startseite" "$D/startseite"
 install -m755 "$HIER/quelle/kopierschutz.py" "$D/"
 for p in xdg-open xdg-email; do install -Dm755 "$HIER/quelle/oeffnen" "$D/hilfe/$p"; done
