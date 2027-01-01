@@ -1,0 +1,37 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: ZypherOS
+Label: ZypherOS
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64
+Components: main
+Description: ZypherOS 2.x — eigene Pakete
+Date: Fri, 01 Jan 2027 06:29:33 +0000
+MD5Sum:
+ 485750f0f88fa8500c14d8ed8c8b081d            12283 main/binary-amd64/Packages
+ 491edbab2b67a1a37f4c985373700cdd             5201 main/binary-amd64/Packages.gz
+ a4d7ce91fed00fd8aeca142acdd1b0b2            12977 main/binary-arm64/Packages
+ 794ef78662cbaa112b01a52e4dbb28ed             5435 main/binary-arm64/Packages.gz
+SHA256:
+ bfebb6326a277b5dbef6524e153b94a4aa1af73392d47734f59d72641c4acfe8            12283 main/binary-amd64/Packages
+ 7059215d662715a4b7ebda1e5b930d8417f1898ce5c46fb4b7a133863995ac9d             5201 main/binary-amd64/Packages.gz
+ f527ac468389f768f10b238000f62905af270ebf6e032e7446038381c1ee88e0            12977 main/binary-arm64/Packages
+ c097c7b9ecc225dc195b33aa93037a494845aa2e2ae755aa822f249b1dcc5e35             5435 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEELTFmgK3lnBRNOHMepHbW8B8bib0FAms3R80ACgkQpHbW8B8b
+ib2P4g//Tbi8UOHwl873vjmdwMIT8a56Yr5jWo0UiBSN5Z7x87HpkBzrcZEc92EC
+V66WLExKhDMmPx9i+njIEqmrCkw1cav1AxXlJR5mACozZEuDYNRzodg4gmn2H59v
+hfsnx2bT3zKWrkVQEedR9G+LHbsJt4N2fX0F5xQC+j+90q2clKKvjDfBrEEq2BpJ
++dqUOiuebDtVka4bYVI7d7UoYdt6SPnoxIpXi06hOjGHdN0xpLTmYuFUMsm2DrRK
+pvMXVWeATW319Cv19Z25hD6DNi0U8MbFQ0wWOEwThW26Vb+TJBnaJ1VC7epzkd45
+y1j7EyQ5F1nwBGK3IsHBOejn9MdPZIFoucJeVH81LHv9N4KrZzYH+p1NdVJR8gp+
+bnHzVIhlX5LhHe9qkI/12E9ofeYKjxC6Y2ELnV2gScXD2JPqCZSFsNaKQVhgJ82v
+1nrtiPnU7H4pysPeO/B8gJBSZI0x8nV8B6EOqPfUi5R8P2mTZ3lHB3Y1MNWIaZg0
+v7XoRrfEOeGNHGKEukxp7xEWpAaYXFw0mQsKOu+AZu4MHrfb8y5B9JUtEwVRVvgp
+DkhZfeHBVW8tvjriyquQS14kYFyMAmDIhw1B5MKHbhih4zrO7wLoStXfP4CufNnl
+CA5sr4B7oLXzemrwWb8nW3SxKbKFNxRQ3BDNwiSBpRjkp4t/u8s=
+=clpc
+-----END PGP SIGNATURE-----

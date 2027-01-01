@@ -1,0 +1,275 @@
+Package: cs8409-apple-dkms
+Version: 1.0-202701010702
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Depends: dkms, kmod
+Recommends: linux-headers-amd64
+Filename: pool/main/cs8409-apple-dkms_1.0-202701010702_all.deb
+Size: 124800
+MD5sum: e3ebee4b9d07af868f91f6a1a5d1c448
+SHA1: 5055756b95a40212ac452ff26e77f8341090ea21
+SHA256: e747165e95a2fd6a836d70ba1d15537a70c40db8089e236ad3211511025ff092
+Section: kernel
+Priority: optional
+Description: Lautsprecher der MacBook Pro von 2016 und 2017
+ Ersetzt das Kernelmodul snd-hda-codec-cs8409 durch eine Fassung, die auch die
+ Verstaerker in Apples Geraeten kennt. Ohne sie bleiben die Lautsprecher stumm.
+ .
+ Ueber DKMS, damit das Modul bei jedem Kernelwechsel neu entsteht.
+
+Package: max98390-hda-dkms
+Version: 1.0-202612252329
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Depends: dkms, kmod, i2c-tools
+Recommends: linux-headers-amd64
+Filename: pool/main/max98390-hda-dkms_1.0-202612252329_all.deb
+Size: 16842
+MD5sum: f23a02a4f7aa117b5c5711f366724cd6
+SHA1: 6cb1872e46a57ad2cef4b3b8b8e4efcca026d161
+SHA256: 13defd3bfcb3c38c1c5a4a0c83816d36833092d697091c9f4b39c5fb5263337f
+Section: kernel
+Priority: optional
+Description: Lautsprecher des Samsung Galaxy Book5 Pro 360
+ Die beiden Kernelmodule, die die vier MAX98390-Verstaerker an HDA anbinden.
+ Der Kernel bringt den ASoC-Treiber snd-soc-max98390 mit, aber nicht die
+ HDA-Anbindung; fuer Cirrus und TI liegt sie bei, fuer Maxim nicht. Ohne diese
+ Module bleiben die Lautsprecher stumm.
+ .
+ Ueber DKMS, damit die Module bei jedem Kernelwechsel neu entstehen. Herkunft,
+ Lizenz und der offene Punkt Secure Boot stehen in HERKUNFT.md.
+
+Package: zde-shell
+Version: 0.1.0-21+202701010724
+Architecture: arm64
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Depends: libarchive13t64 (>= 3.2.1), libc6 (>= 2.35), libcanberra0 (>= 0.2), libgcc-s1 (>= 3.0), libgcr-base-3-1 (>= 3.8.0), libglib2.0-0t64 (>= 2.28.0), libicu76 (>= 76.1-1~), libkf6configcore6 (>= 6.0.0), libkf6globalaccel6 (>= 6.0.0), libkf6windowsystem6 (>= 6.0.0), liblayershellqtinterface6 (>= 6.1.0), liblzma5 (>= 5.4.0), libpam0g (>= 0.99.7.1), libpolkit-qt6-1-1 (>= 0.200.0), libpulse0 (>= 0.99.1), libqt6core6t64 (>= 6.8.2), libqt6dbus6 (>= 6.8.2), libqt6gui6 (>= 6.4.0), libqt6network6 (>= 6.7.2), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libqt6widgets6 (>= 6.3.0), libqtermwidget6-2 (>= 2.1.0), libsecret-1-0 (>= 0.19.1), libstdc++6 (>= 13), libudev1 (>= 183), libwayland-client0 (>= 1.20.0), libxcb1, layer-shell-qt, qt6-svg-plugins, qml6-module-qt5compat-graphicaleffects, qml6-module-qtcore, qml6-module-org-kde-kirigami, libkf6service-bin, libkf6config-bin, kwin-wayland, kglobalacceld, udisks2, dbus-bin, upower, zypheros-hintergruende (>= 1.1), zypheros-startbild, zypheros-swap, fonts-inter, xdg-user-dirs, appstream, pkexec, gnome-keyring, libpam-gnome-keyring, gcr4, pinentry-gnome3
+Recommends: zypheros-aufgaben, zypheros-chrome, zypheros-kernel-patches, power-profiles-daemon, mpv, mpv-mpris, breeze-icon-theme, ca-certificates, network-manager-gnome
+Filename: pool/main/zde-shell_0.1.0-21+202701010724_arm64.deb
+Size: 2538104
+MD5sum: fd906c9e41f1fede0e5374b0b6e41864
+SHA1: 9e9c57c00de0864f3549da3d6ec16a1c67aed4fb
+SHA256: 7086a178fad402087ed47f8d72a2cfb777d324e78b31aef1e04c78ec0f70845d
+Section: x11
+Priority: optional
+Description: ZDE — die Oberfläche von ZypherOS
+ Panel mit Taskleiste, Systray, Wetter und Statusanzeigen, App-Drawer mit Suche,
+ Kalender- und Lautstärke-Panel sowie die Sitzung, die das alles auf KWin startet.
+ .
+ ZDE spricht ausschließlich Standardprotokolle (wlr-layer-shell, StatusNotifier,
+ NetworkManager-DBus, PipeWire), damit der Wechsel auf den eigenen Compositor in
+ ZypherOS 3.0 ein Austausch bleibt und keine Neuentwicklung wird.
+
+Package: zypher-browser
+Version: 0.3.1+20270101002539
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Installed-Size: 42672
+Depends: chromium (>= 156), chromium-l10n, dconf-gsettings-backend, gsettings-desktop-schemas, adwaita-icon-theme, ca-certificates, fonts-inter, libbrotli1, libgtk-3-0t64, openssl, python3:any, util-linux
+Provides: www-browser
+Filename: pool/main/zypher-browser_0.3.1+20270101002539_all.deb
+Size: 9718752
+MD5sum: 9e54b0733e54b0522dace4359d4253a9
+SHA1: a4a52584e07408237a9a3b54fc3de51c6ef36296
+SHA256: 08107f55cd8ea3d13891e594c2b7917f38642645e8fc70dd984982aaa2bed0eb
+Section: web
+Priority: optional
+Description: Der Browser von ZypherOS
+ Im Aussehen von ZDE, mit Werbeblocker, ohne Messdaten und ohne Anmeldung. Er
+ beruht auf dem freien Browser Chromium und nutzt das Paket chromium von
+ Debian: Von dort kommen auch die Sicherheitsupdates, und nach jedem richtet
+ sich der Browser von selbst neu ein.
+ .
+ Den Kopierschutz für Videodienste (Widevine) lädt ein Dienst direkt bei
+ Google; er ist nicht Teil dieses Pakets. Abschalten: KOPIERSCHUTZ=nein in
+ /usr/share/zypher-browser/einstellungen.conf.
+ .
+ ZypherOS und Zypher Browser stehen in keiner offiziellen Verbindung zu
+ Google oder seinen Produkten.
+
+Package: zypheros-aktualisierung
+Version: 0.1.0-9
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Installed-Size: 58
+Depends: apt, bash, coreutils, initramfs-tools, systemd, util-linux, zde-shell (>= 0.1.0-17+202609111757), zypheros-sicherung, zypheros-version
+Filename: pool/main/zypheros-aktualisierung_0.1.0-9_all.deb
+Size: 14656
+MD5sum: cdd3d145b7083db4d96a944a454aa890
+SHA1: be1e6c8c309dcd6b195a55d1caf68a18df960f7b
+SHA256: f5cf4d2d9a1fa7794dee30ae7f31c59cfc0682576b611de8b8a2e9f60538db58
+Section: admin
+Priority: optional
+Description: Offline-Aktualisierungen fuer ZypherOS
+ Laedt Debian-Pakete im laufenden System, plant den standardisierten Offline-Start
+ ueber system-update.target und wendet die Pakete dort neben dem eigenen
+ Aktualisierungsbildschirm an.
+
+Package: zypheros-aufgaben
+Version: 1.2.0-2
+Architecture: arm64
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Installed-Size: 18672
+Depends: libadwaita-1-0 (>= 1.7~alpha), libc6 (>= 2.39), libcairo2 (>= 1.2.4), libgbm1 (>= 7.11~1), libgcc-s1 (>= 4.2), libgdk-pixbuf-2.0-0 (>= 2.31.1), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.13.5), libpango-1.0-0 (>= 1.14.0), libudev1 (>= 183), dmidecode
+Filename: pool/main/zypheros-aufgaben_1.2.0-2_arm64.deb
+Size: 4430356
+MD5sum: 17a0f805d376884ec2a52b3cc175317d
+SHA1: 0b9bac33de3fa89d1670f1c4446cdfbb902220cc
+SHA256: 5674f4ecb584d6ff8b8a5b1247cdc630d05ca114642eb86692704b1391b8a650
+Section: utils
+Priority: optional
+Homepage: https://gitlab.com/mission-center-devs/mission-center
+Description: Der Task-Manager von ZypherOS
+ Programme, Prozesse und Dienste ansehen und beenden, dazu die Auslastung von Prozessor,
+ Arbeitsspeicher, Laufwerken, Netzwerk und Grafik.
+ .
+ Auf Grundlage von Mission Center (GPL-3.0-or-later), für ZypherOS angepasst.
+
+Package: zypheros-chrome
+Version: 1.0-1
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Depends: zypheros-aktualisierung (>= 0.1.0-8), ca-certificates
+Filename: pool/main/zypheros-chrome_1.0-1_all.deb
+Size: 7590
+MD5sum: 77afe5689ec57d051163d71baf4a7f5c
+SHA1: 60b3af1394ba3b9704b4382be0e74b1993431289
+SHA256: d83dcf7211383cc5dc3cb2420cd5fb4ba311952c652c8e6e56e9feaa5aa70c2d
+Section: web
+Priority: optional
+Description: Google Chrome für ZypherOS
+ Richtet die Paketquelle von Google ein. Die nächste Aktualisierung installiert Google
+ Chrome von dort; dieses Paket enthält nichts davon.
+
+Package: zypheros-hintergruende
+Version: 1.1-1
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Filename: pool/main/zypheros-hintergruende_1.1-1_all.deb
+Size: 3941236
+MD5sum: 0e21f61ee4d2824e7dc33faddaf7a1b4
+SHA1: 8e6caca54b20ba51045550ff118682cafdea0370
+SHA256: 5a92dad5bb92d998398af05a52fd5b65b1f422b95ff4b10eaea5d35c6cf57908
+Section: x11
+Priority: optional
+Description: Das Hintergrundbild von ZypherOS
+ In 3840 mal 2880 Pixeln und mit feineren Farben, als ein Bildschirm sie zeigt, damit
+ auch auf einem OLED keine Farbstufen zu sehen sind. Einmal für den dunklen und einmal
+ für den hellen Modus.
+
+Package: zypheros-kernel-patches
+Version: 7.3.0-jg-5+zypher2
+Architecture: arm64
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Depends: linux-modules-7.3.0-jg-5-qcom-x1e, kmod, initramfs-tools
+Filename: pool/main/zypheros-kernel-patches_7.3.0-jg-5+zypher2_arm64.deb
+Size: 634292
+MD5sum: 738ee615fe6dc023d56c18f7da8bcefb
+SHA1: 618c281074f3a615f95a5122bddb5efa224c37ac
+SHA256: 9876ec24a0868222a671dd793ac2cbf152266d38b2952b91de2661425ec103f9
+Section: kernel
+Priority: optional
+Description: Korrekturen am Kernel für Snapdragon-Geräte
+ Schaltet den eingebauten Bildschirm von Anfang an mit voller Farbtiefe ein und lädt die
+ Taktsteuerung des Prozessors.
+
+Package: zypheros-rettung
+Version: 0.1.0-12
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Installed-Size: 188
+Depends: apt, bash, btrfs-progs, coreutils, e2fsprogs, grub-common, kbd, kwin-wayland, mount, procps, rsync, systemd, util-linux, zypheros-sicherung
+Filename: pool/main/zypheros-rettung_0.1.0-12_all.deb
+Size: 78028
+MD5sum: 8a0821f8ffc77c408bca27cc2d958889
+SHA1: c86f330bb4c5fa269b9f8c4930b3a28cc49d915b
+SHA256: 6af38912045440f8734de3623ea1ceac0de0f4bd5fb42900d2096a6dfc2e9d2f
+Section: admin
+Priority: optional
+Description: Unabhängige Rettungsumgebung für ZypherOS
+ Stellt den Rettungsbildschirm, Reparatur und Wiederherstellung bereit und prüft
+ das nur lesende lokale Installationsabbild regelmäßig aus dem Hauptsystem.
+
+Package: zypheros-sicherung
+Version: 0.1.0-6
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Installed-Size: 53
+Depends: bash, btrfs-progs (>= 6.14), coreutils, findutils, util-linux
+Filename: pool/main/zypheros-sicherung_0.1.0-6_all.deb
+Size: 11396
+MD5sum: 5b2f42b94beb815ac4e35a837bb01c83
+SHA1: e8f85cfeda5cea8599ea8100fcf14a2b3f161f9b
+SHA256: dd57204a6f13857d450041020211f784f60fcf053a8702db39464a9dec183360
+Section: admin
+Priority: optional
+Description: Sicherungsstände für ZypherOS-Aktualisierungen
+ Legt vor einer Aktualisierung einen nur lesenden Btrfs-Schnappschuss des
+ System-Untervolumens an, führt die vorhandenen Stände auf und stellt einen
+ ausgewählten Stand für den nächsten Start bereit.
+
+Package: zypheros-startbild
+Version: 1.0-3
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Depends: plymouth, plymouth-themes
+Filename: pool/main/zypheros-startbild_1.0-3_all.deb
+Size: 38768
+MD5sum: 6df147d0ceef83ce5ed09d6268d0d13b
+SHA1: f9ec26cb670eea5497e9edce158e55f7f50f2d4a
+SHA256: 123f72be6be6befba5401dfdddfa26407cf01a5f557baf72b817abade40e415c
+Section: misc
+Priority: optional
+Description: Das Startbild von ZypherOS
+ Der Schriftzug beim Hoch- und Herunterfahren, weiß auf Schwarz und mittig. Schaltet auf Snapdragon-Geräten davor den eingebauten
+ Bildschirm auf volle Farbtiefe.
+
+Package: zypheros-swap
+Version: 1.0-1
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Depends: bash, coreutils, util-linux, e2fsprogs, procps, kmod
+Filename: pool/main/zypheros-swap_1.0-1_all.deb
+Size: 8446
+MD5sum: 3a74e8edeaa7c6d6f4f320f1d60750f3
+SHA1: 0c62f00211c81401aca4331b7dd918c47564108a
+SHA256: 88eaa869d9a6c3a4efb06074fd258446679ef450ffbc1215e13d7c989580bc59
+Section: admin
+Priority: optional
+Description: Arbeitsspeicher von ZypherOS strecken
+ Selten Gebrauchtes liegt zusammengedrückt im Arbeitsspeicher und wandert erst bei
+ Bedarf in eine kleine Datei auf der Platte.
+
+Package: zypheros-toene
+Version: 1.0-202612252329
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Depends: sound-theme-freedesktop
+Filename: pool/main/zypheros-toene_1.0-202612252329_all.deb
+Size: 52306
+MD5sum: 8868e1c5453ddc048667accc05ca4ed1
+SHA1: 09da0905723dda1d31240a1bda8107ca6255afe3
+SHA256: b9a8f0ba3c5ecdbdc37d71494064150d081639be47aaa7691ff6247fa71770ea
+Section: sound
+Priority: optional
+Description: Die Systemtoene von ZypherOS
+ Ein Tonthema nach der XDG Sound Naming Specification. Erbt von freedesktop,
+ damit Namen ohne eigene Aufnahme weiter klingen statt still zu sein.
+
+Package: zypheros-version
+Version: 2.5.25
+Architecture: all
+Maintainer: ZypherOS <ZypherRepo@users.noreply.github.com>
+Filename: pool/main/zypheros-version_2.5.25_all.deb
+Size: 7146
+MD5sum: aa7084bda5625f11d2e9f3c182ebb180
+SHA1: f6d71247a58df7a244d58d0feb02d25e4ee327f6
+SHA256: 2a707ae14f5fa7ccc38399cec04a4ac8eba14a34324679ea1376b7191fec1caa
+Section: admin
+Priority: optional
+Description: ZypherOS 2.5.25
+  * Einstellungen, Tastatur: Sondertasten und F-Tasten lassen sich mit einer Funktion oder einem Programm belegen.
+  * Die Tasten für Touchpad, Suche, Einstellungen und Dateien funktionieren, sofern die Tastatur sie hat.
+  * Beim Zuklappen wechselt das Gerät sofort in den Standby.
+  * Tastenkürzel bleiben auf dem Sperrbildschirm auch dann gesperrt, wenn die Taskleiste neu startet.
+
